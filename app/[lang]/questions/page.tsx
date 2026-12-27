@@ -181,6 +181,8 @@ function NumberField({
       inputMode="decimal"
       autoFocus={autoFocus}
       aria-describedby="question-example"
+      // Let the page scroll instead of stepping a focused number input.
+      onWheel={(e) => e.currentTarget.blur()}
       onKeyDown={(e) => {
         // Enter/Go on the phone keypad submits, so a person never hunts for the button.
         if (e.key === "Enter") {

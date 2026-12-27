@@ -326,6 +326,19 @@ describe("§11 question flow affordances", () => {
     expect(screen.getByRole("status").textContent).toMatch(/Write a number/i);
   });
 
+  it("releases a focused number field on wheel without cancelling page scrolling", () => {
+    render(<Questionnaire />);
+    const age = screen.getByLabelText("How old are you?") as HTMLInputElement;
+    fireEvent.change(age, { target: { value: "67" } });
+    age.focus();
+    expect(document.activeElement).toBe(age);
+
+    expect(fireEvent.wheel(age, { deltaY: 100, cancelable: true })).toBe(true);
+    expect(document.activeElement).not.toBe(age);
+    expect(age.value).toBe("67");
+    expect(age.inputMode).toBe("decimal");
+  });
+
   it("advances on Enter, so the keypad's Go key works", () => {
     render(<Questionnaire />);
     const input = screen.getByLabelText("How old are you?");
